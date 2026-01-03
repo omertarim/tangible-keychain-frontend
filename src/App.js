@@ -8,10 +8,10 @@ function App() {
   const [mood, setMood] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // 0: Welcome, 1: Prompt Input, 2: Sliders, 3: Preview/Loading, 4: Ready
+  
   const [step, setStep] = useState(0);
 
-  // NEW: sliders (1..10)
+  
   const [sliders, setSliders] = useState({
     joy: 5,
     sadness: 5,
@@ -22,13 +22,13 @@ function App() {
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  // STL Preview (Three.js)
+  
   const mountRef = useRef(null);
   const rendererRef = useRef(null);
   const animRef = useRef(null);
   const meshRef = useRef(null);
 
-  // public/preview.stl
+  
   const PREVIEW_STL_URL = process.env.PUBLIC_URL + '/preview.stl';
 
   useEffect(() => {
@@ -37,21 +37,21 @@ function App() {
     const mount = mountRef.current;
     if (!mount) return;
 
-    // temizle
+    
     mount.innerHTML = '';
 
     const width = 220;
     const height = 220;
 
-    // Scene
+    //Scene
     const scene = new THREE.Scene();
 
-    // Camera
+    //Camera
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 2000);
     camera.position.set(0, 0, 120);
     camera.lookAt(0, 0, 0);
 
-    // Renderer
+    //Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(window.devicePixelRatio || 1);
@@ -59,13 +59,13 @@ function App() {
     mount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // Lights
+    //Lights
     scene.add(new THREE.AmbientLight(0xffffff, 0.9));
     const dir = new THREE.DirectionalLight(0xffffff, 0.9);
     dir.position.set(80, 120, 160);
     scene.add(dir);
 
-    // Load STL
+    //Loading stl folder 
     const loader = new STLLoader();
 
     loader.load(
@@ -87,7 +87,7 @@ function App() {
         scene.add(mesh);
         meshRef.current = mesh;
 
-        // --- Kamera Fit ---
+        //camera fitting 
         const box = new THREE.Box3().setFromObject(mesh);
         const size = new THREE.Vector3();
         const center = new THREE.Vector3();
@@ -105,7 +105,7 @@ function App() {
         camera.updateProjectionMatrix();
         camera.lookAt(center);
 
-        // Animate
+        
         const animate = () => {
           animRef.current = requestAnimationFrame(animate);
           if (meshRef.current) {
@@ -122,7 +122,7 @@ function App() {
       }
     );
 
-    // Cleanup
+    
     return () => {
       if (animRef.current) cancelAnimationFrame(animRef.current);
 
@@ -158,7 +158,7 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: mood,
-          sliders: sliders, // NEW
+          sliders: sliders, 
         }),
       });
 
@@ -173,7 +173,7 @@ function App() {
         return;
       }
 
-      // dosyayı indir
+      
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -239,7 +239,7 @@ function App() {
     <div className="App">
       <div className="container">
 
-        {/* STEP 0 - WELCOME / HOW IT WORKS */}
+        {}
         {step === 0 && (
           <div className="card">
             <h1>Welcome to Tangible Empathy</h1>
@@ -273,7 +273,7 @@ function App() {
           </div>
         )}
 
-        {/* STEP 1 - PROMPT INPUT */}
+        {}
         {step === 1 && (
           <div className="card">
             <h1>How are you feeling today?</h1>
@@ -293,7 +293,7 @@ function App() {
           </div>
         )}
 
-        {/* STEP 2 - SLIDERS */}
+        {}
         {step === 2 && (
           <div className="card">
             <h1>Fine-tune your feelings</h1>
@@ -319,7 +319,7 @@ function App() {
           </div>
         )}
 
-        {/* STEP 3 - PREVIEW / LOADING */}
+        {}
         {step === 3 && (
           <div className="card">
             <h1>Your keychain preview</h1>
@@ -350,7 +350,7 @@ function App() {
           </div>
         )}
 
-        {/* STEP 4 - READY */}
+        {}
         {step === 4 && (
           <div className="card">
             <h1>Your keychain is ready!</h1>
